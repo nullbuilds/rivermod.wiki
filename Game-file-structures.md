@@ -10,16 +10,17 @@ This page outlines what is known about the various files in Riverworld's install
 | 🚧 | The purpose and/or contents of the file are assumed but not yet proven |
 | ❌ | The file's purpose and contents are unknown |
 
-| File(s) | Analysis | Details | ImHex Pattern |
-|:---|:--:|:---|:---|
-| `XWORLD.EXE` | 💡 | [Link](#xworldexe) |  |
-| `WWORLD.EXE` | 💡 | [Link](#wworldexe) |  |
-| `Riverworld.ini` | 💡 | [Link](#riverworldini) |  |
-| `LEVEL*.ASM` | 💡 | [Link](#levelasm) |  |
-| `TOTALMAP.L*` | 💡 | [Link](#totalmapl) |  |
-| `*.XXX` | 💡 | [Link](#xxx) |  |
-| `RIVER0*0.SAV` | 💡 | [Link](#river00sav) |  |
-| `MAP0*.SAV` | 💡 | [Link](#map0sav) |  |
+| File(s) | Analysis |
+|:---|:--:|
+| [`XWORLD.EXE`](#xworldexe) | 💡 |
+| [`WWORLD.EXE`](#wworldexe) | 💡 |
+| [`Riverworld.ini`](#riverworldini) | 💡 |
+| [`LEVEL*.ASM`](#levelasm) | 💡 |
+| [`TOTALMAP.L*`](#totalmapl) | 💡 |
+| [`*.XXX`](#xxx) | 💡 |
+| [`hnm*.hns`](#) | ✔️ |
+| [`RIVER0*0.SAV`](#river00sav) | 💡 |
+| [`MAP0*.SAV`](#map0sav) | 💡 |
 
 ## File details
 
@@ -69,6 +70,10 @@ These files store most, if not all, of the game's 3D models and are known to inc
 
 Most models are split into many smaller sub-objects within a single file; however, some files also contain multiple copies of what appears to be the same set of objects but shifted slightly off-center. The purpose of these duplicated objects is unknown.
 
+### `hnm*.hns`
+
+Custscene files formatted using Cryo's [HNM6 format]. While complex and proprietary to Cryo, others have already reverse-engineered it and fully documented how it works.
+
 ### `RIVER0*0.SAV`
 
 Primary save data for one of the game's 10 save slots. Save slots are zero-indexed with each index corresponding to a slot on the game's save/load screen with the top slot being 0. The middle digit of the filename indicates the slot number (ex `RIVER040.SAV` for slot 5). Each file is accompanied by a [`MAP0*.SAV`](#map0sav) file of the same slot number which contains the terrain data not included in this file.
@@ -82,3 +87,4 @@ Terrain save data for one of the game's 10 save slots in the same format as the 
 When loading a save, the contents of this file are used instead of the corresponding map's `TOTALMAP.L*` file.
 
 [imhex]: https://imhex.werwolv.net/
+[hnm6]: https://wiki.multimedia.cx/index.php/HNM6
