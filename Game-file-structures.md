@@ -36,6 +36,8 @@ The build of Riverworld using Glide/3DFX for rendering. Details of the game's me
 
 ### `Riverworld.ini`
 
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/resources/filetype-patterns/riverworld_ini.hexpat)
+
 Created dynamically by the installer and tells the game which drive to check for it's CD. The purpose of one byte in the file is unknown.
 
 ### `LEVEL*.ASM`
@@ -77,6 +79,8 @@ Most models are split into many smaller sub-objects within a single file; howeve
 Custscene files formatted using Cryo's [HNM6 format][hnm6]. While complex and proprietary to Cryo, others have already reverse-engineered it and fully documented how it works. During gameplay, these files are streamed directly from the Riverworld CD.
 
 ### `RIVER0*0.SAV`
+
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/resources/filetype-patterns/river_sav.hexpat)
 
 Primary save data for one of the game's 10 save slots. Save slots are zero-indexed with each index corresponding to a slot on the game's save/load screen with the top slot being 0. The middle digit of the filename indicates the slot number (ex `RIVER040.SAV` for slot 5). Each file is accompanied by a [`MAP0*.SAV`](#map0sav) file of the same slot number which contains the terrain data not included in this file.
 
