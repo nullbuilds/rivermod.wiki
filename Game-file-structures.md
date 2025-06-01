@@ -1,0 +1,84 @@
+## Overview
+
+This page outlines what is known about the various files in Riverworld's installation. Custom [ImHex] patterns are provided for files which are at least partially understood.
+
+**Legend:**
+|  |  |
+|:--:|:---|
+| ✔️ | The file and its contents are completely understood |
+| 💡 | The file's purpose and/or contents are partially known |
+| 🚧 | The purpose and/or contents of the file are assumed but not yet proven |
+| ❌ | The file's purpose and contents are unknown |
+
+| File(s) | Analysis | Details | ImHex Pattern |
+|:---|:--:|:---|:---|
+| `XWORLD.EXE` | 💡 | [Link](#xworldexe) |  |
+| `WWORLD.EXE` | 💡 | [Link](#wworldexe) |  |
+| `Riverworld.ini` | 💡 | [Link](#riverworldini) |  |
+| `LEVEL*.ASM` | 💡 | [Link](#levelasm) |  |
+| `TOTALMAP.L*` | 💡 | [Link](#totalmapl) |  |
+| `*.XXX` | 💡 | [Link](#xxx) |  |
+| `RIVER0*0.SAV` | 💡 | [Link](#river00sav) |  |
+| `MAP0*.SAV` | 💡 | [Link](#map0sav) |  |
+
+## File details
+
+### `XWORLD.EXE`
+
+The build of Riverworld using DirectX for rendering. Details of the game's memory and code are not known.
+
+### `WWORLD.EXE`
+
+The build of Riverworld using Glide/3DFX for rendering. Details of the game's memory and code are not known.
+
+### `Riverworld.ini`
+
+Created dynamically by the installer and tells the game which drive to check for it's CD. The purpose of one byte in the file is unknown.
+
+### `LEVEL*.ASM`
+
+Stores the definitions for one of the game's 4 levels. Levels are one-indexed with the digit following the `L` indicating the level number (ex `LEVEL2.ASM` is the terrain data for level 2).
+
+Most of this file's contents are not understood; however, it is known to set specify which [`TOTALMAP.L*`](#totalmapl) file will be used for the level's terrain, the list of textures to paint the terrain with, and which sky texture to load.
+
+### `TOTALMAP.L*`
+
+Stores terrain data for one of the game's 4 levels. Levels are one-indexed with the digit following the `L` indicating the level number (ex `TOTALMAP.L2` is the terrain data for level 2).
+
+The game's terrain is represented as a 512x512 grid of cells. Each cell is a quad split into two triangles from the top-left vertex to the bottom-right allowing each vertex of the quad to be at a different height; however, the terrain file only contains the height of one corner of each cell with the rest being computed (see [Terrain wrapping](#terrain-height-calculation)). Each cell is also assigned a texture using an zero-based index into the list of textures defined in the [`LEVEL*.ASM`](#levelasm) file which references this terrain file. Additionally, each cell is assigned several flags; however, the exact purpose of each flag is not fully understood.
+
+#### Terrain traversal
+
+The terrain's height does not appear to impact gameplay in any way. Characters and ground-based vehicles are snapped to the surface of the the terrain under them and are capable of traversing vertical cliffs with no side-effects. Additionally, the game does not set any automatic boundaries at the edges of the terrain. Assuming the edge cells are flagged as traversable in this file, characters are capable of walking past the edges of the terrain and wrapping around to the opposite side of the level (see [Terrain wrapping](#terrain-height-calculation)).
+
+#### Terrain height calculation
+
+The height value of a terrain cell stored in this file is backwards. A value of 0 indicates the maximum height while a value of 255 is the lowest. The unit of height and scale relative to the game's models is not known.
+
+The grid of cells form a 513x513 mesh of vertices with each height value calculated as follows:
+* The left and right top vertices of every cell on the first row are 0
+* The bottom-left vertex of the first cell in the first row is also 0
+* The bottom-left vertex of every other cell in the first column is set to the height of the bottom-right vertex of the last cell in the previous row
+* The bottom-right vertex of every cell is set to the height defined in the file
+
+In-game, the terrain is repeated horizontally with a one row offset so the vertices align. The game also displays infinite cells before and after the first and last rows respectively; however, these cells are rendered as though their heights were set to 0 and always use a texture index of 0.
+
+### `*.XXX`
+
+These files store most, if not all, of the game's 3D models and are known to include vertices, normals, and material flag data. It is not currently known how animation data for these models is stored.
+
+Most models are split into many smaller sub-objects within a single file; however, some files also contain multiple copies of what appears to be the same set of objects but shifted slightly off-center. The purpose of these duplicated objects is unknown.
+
+### `RIVER0*0.SAV`
+
+Primary save data for one of the game's 10 save slots. Save slots are zero-indexed with each index corresponding to a slot on the game's save/load screen with the top slot being 0. The middle digit of the filename indicates the slot number (ex `RIVER040.SAV` for slot 5). Each file is accompanied by a [`MAP0*.SAV`](#map0sav) file of the same slot number which contains the terrain data not included in this file.
+
+How to read the majority of this file's contents is unknown.
+
+### `MAP0*.SAV`
+
+Terrain save data for one of the game's 10 save slots in the same format as the [`TOTALMAP.L*`](#totalmapl) files. Save slots are zero-indexed with each index corresponding to a slot on the game's save/load screen with the top slot being 0. The second digit of the filename indicates the slot number (ex `MAP04.SAV` for slot 5). Each file is accompanied by a [`RIVER0*0.SAV`](#river00sav) file of the same slot number which contains the rest of the slot's save data.
+
+When loading a save, the contents of this file are used instead of the corresponding map's `TOTALMAP.L*` file.
+
+[imhex]: https://imhex.werwolv.net/
