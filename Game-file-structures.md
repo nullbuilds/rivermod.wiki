@@ -72,7 +72,7 @@ Most models are split into many smaller sub-objects within a single file; howeve
 
 ### `<CD>\hnm\hnm*.hns`
 
-Custscene files formatted using Cryo's [HNM6 format]. While complex and proprietary to Cryo, others have already reverse-engineered it and fully documented how it works. During gameplay, these files are streamed directly from the Riverworld CD.
+Custscene files formatted using Cryo's [HNM6 format][hnm6]. While complex and proprietary to Cryo, others have already reverse-engineered it and fully documented how it works. During gameplay, these files are streamed directly from the Riverworld CD.
 
 ### `RIVER0*0.SAV`
 
