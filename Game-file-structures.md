@@ -85,7 +85,7 @@ Custscene files formatted using Cryo's [HNM6 format][hnm6]. While complex and pr
 
 ### `Setup*/*`
 
-The contents of the `Setup5` and `Setup6` directories appear to primarily be UI elements for the game's advertised multiplayer mode; however, there is no menu option within the game to start a multiplayer session and it is believed to have been cancelled before release. That said, [early reviews](https://www.game-over.net/review/october/river/) of the game claim that Cryo did release a standalone multiplayer version.
+The contents of the `Setup5` and `Setup6` directories primarily contain menu UI elements for the game including those for the advertised multiplayer mode; however, there is no menu option within the game to start a multiplayer session and it is believed to have been cancelled before release. That said, [early reviews](https://www.game-over.net/review/october/river/) of the game claim that Cryo did release a standalone multiplayer version.
 
 ### `RIVER0*0.SAV`
 
