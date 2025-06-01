@@ -20,7 +20,8 @@ Being developed by a French studio, most of the game's files are written using F
 | [`LEVEL*.ASM`](#levelasm) | 💡 |
 | [`TOTALMAP.L*`](#totalmapl) | 💡 |
 | [`*.XXX`](#xxx) | 💡 |
-| [`<CD>\hnm\hnm*.hns`](#cdhnmhnmhns) | ✔️ |
+| [`<CD>/hnm/hnm*.hns`](#cdhnmhnmhns) | ✔️ |
+| [`Setup*/*`](#setup) | 💡 |
 | [`RIVER0*0.SAV`](#river00sav) | 💡 |
 | [`MAP0*.SAV`](#map0sav) | 💡 |
 
@@ -30,9 +31,11 @@ Being developed by a French studio, most of the game's files are written using F
 
 The build of Riverworld using DirectX for rendering. Details of the game's memory and code are not known.
 
+The file contains strings implying the game has a cheat menu with, at minimum, the ability to switch levels. It is not currently known how, if at all, this menu can be accessed.
+
 ### `WWORLD.EXE`
 
-The build of Riverworld using Glide/3DFX for rendering. Details of the game's memory and code are not known.
+The build of Riverworld using Glide/3DFX for rendering. Details of the game's memory and code are not known. See [`XWORLD.EXE`](#xworldexe) for more details.
 
 ### `Riverworld.ini`
 
@@ -76,9 +79,13 @@ These files store most, if not all, of the game's 3D models and are known to inc
 
 Most models are split into many smaller sub-objects within a single file; however, some files also contain multiple copies of what appears to be the same set of objects but shifted slightly off-center. The purpose of these duplicated objects is unknown.
 
-### `<CD>\hnm\hnm*.hns`
+### `<CD>/hnm/hnm*.hns`
 
 Custscene files formatted using Cryo's [HNM6 format][hnm6]. While complex and proprietary to Cryo, others have already reverse-engineered it and fully documented how it works. During gameplay, these files are streamed directly from the Riverworld CD.
+
+### `Setup*/*`
+
+The contents of the `Setup5` and `Setup6` directories appear to primarily be UI elements for the game's advertised multiplayer mode; however, there is no menu option within the game to start a multiplayer session and it is believed to have been cancelled before release. That said, [early reviews](https://www.game-over.net/review/october/river/) of the game claim that Cryo did release a standalone multiplayer version.
 
 ### `RIVER0*0.SAV`
 
