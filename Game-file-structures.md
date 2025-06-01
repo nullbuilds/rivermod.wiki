@@ -45,13 +45,13 @@ Most of this file's contents are not understood; however, it is known to set spe
 
 Stores terrain data for one of the game's 4 levels. Levels are one-indexed with the digit following the `L` indicating the level number (ex `TOTALMAP.L2` is the terrain data for level 2).
 
-The game's terrain is represented as a 512x512 grid of cells. Each cell is a quad split into two triangles from the top-left vertex to the bottom-right allowing each vertex of the quad to be at a different height; however, the terrain file only contains the height of one corner of each cell with the rest being computed (see [Terrain wrapping](#terrain-height-calculation)). Each cell is also assigned a texture using an zero-based index into the list of textures defined in the [`LEVEL*.ASM`](#levelasm) file which references this terrain file. Additionally, each cell is assigned several flags; however, the exact purpose of each flag is not fully understood.
+The game's terrain is represented as a 512x512 grid of cells. Each cell is a quad split into two triangles from the top-left vertex to the bottom-right allowing each vertex of the quad to be at a different height; however, the terrain file only contains the height of one corner of each cell with the rest being computed (see [Vertex height calculation](#vertex-height-calculation)). Each cell is also assigned a texture using an zero-based index into the list of textures defined in the [`LEVEL*.ASM`](#levelasm) file which references this terrain file. Additionally, each cell is assigned several flags; however, the exact purpose of each flag is not fully understood.
 
 #### Terrain traversal
 
-The terrain's height does not appear to impact gameplay in any way. Characters and ground-based vehicles are snapped to the surface of the the terrain under them and are capable of traversing vertical cliffs with no side-effects. Additionally, the game does not set any automatic boundaries at the edges of the terrain. Assuming the edge cells are flagged as traversable in this file, characters are capable of walking past the edges of the terrain and wrapping around to the opposite side of the level (see [Terrain wrapping](#terrain-height-calculation)).
+The terrain's height does not appear to impact gameplay in any way. Characters and ground-based vehicles are snapped to the surface of the the terrain under them and are capable of traversing vertical cliffs with no side-effects. Additionally, the game does not set any automatic boundaries at the edges of the terrain. Assuming the edge cells are flagged as traversable in this file, characters are capable of walking past the edges of the terrain and wrapping around to the opposite side of the level (see [Vertex height calculation](#vertex-height-calculation)).
 
-#### Terrain height calculation
+#### Vertex height calculation
 
 The height value of a terrain cell stored in this file is backwards. A value of 0 indicates the maximum height while a value of 255 is the lowest. The unit of height and scale relative to the game's models is not known.
 
