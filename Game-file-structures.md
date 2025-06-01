@@ -48,6 +48,8 @@ Most of this file's contents are not understood; however, it is known to set spe
 
 ### `TOTALMAP.L*`
 
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/resources/filetype-patterns/totalmap.hexpat)
+
 Stores terrain data for one of the game's 4 levels. Levels are one-indexed with the digit following the `L` indicating the level number (ex `TOTALMAP.L2` is the terrain data for level 2).
 
 The game's terrain is represented as a 512x512 grid of cells. Each cell is a quad split into two triangles from the top-left vertex to the bottom-right allowing each vertex of the quad to be at a different height; however, the terrain file only contains the height of one corner of each cell with the rest being computed (see [Vertex height calculation](#vertex-height-calculation)). Each cell is also assigned a texture using an zero-based index into the list of textures defined in the [`LEVEL*.ASM`](#levelasm) file which references this terrain file. Additionally, each cell is assigned several flags; however, the exact purpose of each flag is not fully understood.
@@ -87,6 +89,8 @@ Primary save data for one of the game's 10 save slots. Save slots are zero-index
 How to read the majority of this file's contents is unknown.
 
 ### `MAP0*.SAV`
+
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/resources/filetype-patterns/totalmap.hexpat)
 
 Terrain save data for one of the game's 10 save slots in the same format as the [`TOTALMAP.L*`](#totalmapl) files. Save slots are zero-indexed with each index corresponding to a slot on the game's save/load screen with the top slot being 0. The second digit of the filename indicates the slot number (ex `MAP04.SAV` for slot 5). Each file is accompanied by a [`RIVER0*0.SAV`](#river00sav) file of the same slot number which contains the rest of the slot's save data.
 
