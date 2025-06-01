@@ -2,6 +2,8 @@
 
 This page outlines what is known about the various files in Riverworld's installation. Custom [ImHex] patterns are provided for files which are at least partially understood.
 
+Being developed by a French studio, most of the game's files are written using French abbreviations. To aid in modding, [translations](#translations) for common abbreviations are provided as a reference.
+
 **Legend:**
 |  |  |
 |:--:|:---|
@@ -85,6 +87,67 @@ How to read the majority of this file's contents is unknown.
 Terrain save data for one of the game's 10 save slots in the same format as the [`TOTALMAP.L*`](#totalmapl) files. Save slots are zero-indexed with each index corresponding to a slot on the game's save/load screen with the top slot being 0. The second digit of the filename indicates the slot number (ex `MAP04.SAV` for slot 5). Each file is accompanied by a [`RIVER0*0.SAV`](#river00sav) file of the same slot number which contains the rest of the slot's save data.
 
 When loading a save, the contents of this file are used instead of the corresponding map's `TOTALMAP.L*` file.
+
+## Translations
+
+### Ages/resources
+
+* bois: wood
+* boi: wood
+* pier: stone
+* pie: stone
+* bron: bronze
+* ferr: iron
+* fer: iron
+* poud: gun powder
+* char: coal
+* elec: electrical
+* petr: oil
+* pet: oil
+* uran: uranium
+* cybe: cyber
+* stel: stellar
+* brut: raw
+* gise: deposit
+* pois: fish
+* ress: resource
+
+### Buildings
+
+* graal: grailstone
+* depo: store
+* forge: workshop
+* forg: workshop
+* atel: armory
+* hang: civil port
+* garde: watchtower
+* gard: watchtower
+* aero: airport
+* ecol: laboratory
+* hutp: house
+* vila: house
+* usin: civil factory
+* usim: military factory
+* mura: wall
+
+### Weapons/tools/equipment
+
+* jave: javelin
+* bouc: shield
+* mass: club
+* armu: armor
+* fusi: rifle
+* boulet: bullet
+
+### Vehicles
+
+* rado: raft
+* avio: plane
+* fort: fortress
+* freg: frigate
+* soni: super-sonic aircraft
+* grav: anti-grav vehicle
+* vais: transporter
 
 [imhex]: https://imhex.werwolv.net/
 [hnm6]: https://wiki.multimedia.cx/index.php/HNM6
