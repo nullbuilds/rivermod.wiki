@@ -18,7 +18,7 @@ This page outlines what is known about the various files in Riverworld's install
 | [`LEVEL*.ASM`](#levelasm) | 💡 |
 | [`TOTALMAP.L*`](#totalmapl) | 💡 |
 | [`*.XXX`](#xxx) | 💡 |
-| [`hnm*.hns`](#) | ✔️ |
+| [`<CD>\hnm\hnm*.hns`](#cdhnmhnmhns) | ✔️ |
 | [`RIVER0*0.SAV`](#river00sav) | 💡 |
 | [`MAP0*.SAV`](#map0sav) | 💡 |
 
@@ -70,9 +70,9 @@ These files store most, if not all, of the game's 3D models and are known to inc
 
 Most models are split into many smaller sub-objects within a single file; however, some files also contain multiple copies of what appears to be the same set of objects but shifted slightly off-center. The purpose of these duplicated objects is unknown.
 
-### `hnm*.hns`
+### `<CD>\hnm\hnm*.hns`
 
-Custscene files formatted using Cryo's [HNM6 format]. While complex and proprietary to Cryo, others have already reverse-engineered it and fully documented how it works.
+Custscene files formatted using Cryo's [HNM6 format]. While complex and proprietary to Cryo, others have already reverse-engineered it and fully documented how it works. During gameplay, these files are streamed directly from the Riverworld CD.
 
 ### `RIVER0*0.SAV`
 
