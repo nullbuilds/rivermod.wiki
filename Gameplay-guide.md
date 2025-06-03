@@ -40,11 +40,14 @@ The game includes an HTML guide in the `River` directory of the installation wit
 * Building more houses than there are citizens in a territory will not grant extra citizens but it will create a buffer preventing citizens from immediately becoming unassignable when a house is destroyed
 * Some portions of the river, particularly in level 2, are actually traversable by the player without a vehicle
 * You can quickly send a character to the grailstone of a territory by clicking the territory in the minimap
-* You can place buildings both from the 3d view and the minimap
+* You can place buildings from the 3d view, map view, and the minimap
 * Explorers, engineers, and military leaders will remain allied to whichever leader captured them first regardless of who owns their current territory
   * This can result in hostile NPCs infinitely respawning near a liberated grailstone so it is best to either lead them away without killing them or placing guard towners immediately near a captured grailstone
+  * You can send the engineer or military leader from a different territory of the same age you own to a liberated territory if its NPCs are still hostile and you need to build there
 * An NPC which is helping another leader cannot be found by the explorer nor will the explorer be able to find them if Burton, the explorer, and NPC are not all within the same continent
-* NPCs which are helping another leader will sometimes become stuck and cannot be engaged; however, this can be fixed typically by killing all enemies near the NPC, capturing the adjacent enemy territories, and saving/loading the game
+* NPCs which are helping another leader will sometimes become stuck and cannot be engaged; however, this can be fixed typically by killing all enemies near the NPC, killing the NPC, capturing the adjacent enemy territories, and saving/loading the game
+* It does not matter where a buildings required by an NPC to advance to a new age is built nor does it matter if it is destroyed after construction
+* When units leave the boundary of a territory, they will be removed from that territory's list and added to the new territory's list
 
 ### General strategy
 
