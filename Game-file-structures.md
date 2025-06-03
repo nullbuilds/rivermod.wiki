@@ -22,6 +22,7 @@ Being developed by a French studio, most of the game's files are written using F
 | [`*.XXX`](#xxx) | 💡 |
 | [`<CD>/hnm/hnm*.hns`](#cdhnmhnmhns) | ✔️ |
 | [`Setup*/*`](#setup) | 💡 |
+| [`GIFS/*.PNG`](#gifspng) | 💡 |
 | [`RIVER0*0.SAV`](#river00sav) | 💡 |
 | [`MAP0*.SAV`](#map0sav) | 💡 |
 
@@ -48,6 +49,16 @@ Created dynamically by the installer and tells the game which drive to check for
 Stores the definitions for one of the game's 4 levels. Levels are one-indexed with the digit following the `L` indicating the level number (ex `LEVEL2.ASM` is the terrain data for level 2).
 
 Most of this file's contents are not understood; however, it is known to set specify which [`TOTALMAP.L*`](#totalmapl) file will be used for the level's terrain, the list of textures to paint the terrain with, and which sky texture to load.
+
+Some additional details from testing:
+
+* You can change which character the player controls by changing the `TYPEPERSO` field of anyone to `PLAYER` and changing Burton's to `IA` or `IAFREE`
+* You can change the starting health of NPCs
+* You can change the model used for the grailstone per territory
+* You can change who owns each territory
+* You can change the models used for a resource
+* You can change weapons/worker/vehicle costs
+* You can change the cost of research
 
 ### `TOTALMAP.L*`
 
@@ -86,6 +97,10 @@ Custscene files formatted using Cryo's [HNM6 format][hnm6]. While complex and pr
 ### `Setup*/*`
 
 The contents of the `Setup5` and `Setup6` directories primarily contain menu UI elements for the game including those for the advertised multiplayer mode; however, there is no menu option within the game to start a multiplayer session and it is believed to have been cancelled before release. That said, [early reviews](https://www.game-over.net/review/october/river/) of the game claim that Cryo did release a standalone multiplayer version.
+
+### `GIFS/*.PNG`
+
+Stores most of the game's textures. All non-UI texture PNGs are 256x256 and use an indexed color palette with 256 colors.
 
 ### `RIVER0*0.SAV`
 
