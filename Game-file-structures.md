@@ -71,7 +71,7 @@ The grid of cells form a 513x513 mesh of vertices with each height value calcula
 * The bottom-left vertex of every other cell in the first column is set to the height of the bottom-right vertex of the last cell in the previous row
 * The bottom-right vertex of every cell is set to the height defined in the file
 
-In-game, the terrain is repeated horizontally with a one row offset so the vertices align. The game also displays infinite cells before and after the first and last rows respectively; however, these cells are rendered as though their heights were set to 0 and always use a texture index of 0.
+In-game, the terrain is repeated horizontally with a one row offset so the vertices align. The game also displays infinite cells before and after the first and last rows respectively; however, these cells are rendered as though their heights were set to 0 and always use a texture index of 0 with exception of the the first cell after the last row which gets its bottom-right vertex height from the last cell of the last row (ie following the same logic as if it were a normal row).
 
 ### `*.XXX`
 
