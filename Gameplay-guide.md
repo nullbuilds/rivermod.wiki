@@ -25,6 +25,7 @@ The game includes an HTML guide in the `River` directory of the installation wit
 
 ## Tips
 
+* Any allied NPC  or building can uncover the fog of war
 * You can skip the intro, cutscenes, and credits by left-clicking
 * Save often! The game is prone to crashing on modern hardware particularly when attempting to capture a hostile leader's territory
   * When sieging, it's recommended to position your troops just outside the territory and save before entering to avoid travel times in the event of a crash
@@ -39,6 +40,8 @@ The game includes an HTML guide in the `River` directory of the installation wit
 * Untrained citizens can be assigned to help with constructing buildings
 * Building more houses than there are citizens in a territory will not grant extra citizens but it will create a buffer preventing citizens from immediately becoming unassignable when a house is destroyed
 * Some portions of the river, particularly in level 2, are actually traversable by the player without a vehicle
+  * Explorers will not cross the river on foot to reach an NPC/Burton even if it is technically possible
+* Depots have a maximum storage limit
 * You can quickly send a character to the grailstone of a territory by clicking the territory in the minimap
 * You can place buildings from the 3d view, map view, and the minimap
 * Explorers, engineers, and military leaders will remain allied to whichever leader captured them first regardless of who owns their current territory
@@ -48,6 +51,10 @@ The game includes an HTML guide in the `River` directory of the installation wit
 * NPCs which are helping another leader will sometimes become stuck and cannot be engaged; however, this can be fixed typically by killing all enemies near the NPC, killing the NPC, capturing the adjacent enemy territories, and saving/loading the game
 * It does not matter where a buildings required by an NPC to advance to a new age is built nor does it matter if it is destroyed after construction
 * When units leave the boundary of a territory, they will be removed from that territory's list and added to the new territory's list
+* Each resource deposit will eventually run out
+* Only untrained citizens can be assigned to a workshop to train other citizens
+* Workers are required to build vehicles or equip soldiers
+* Buildings can be started even in mid-air so long as they are not obstructed by another building and touch even a thin spire of ground
 
 ### General strategy
 
@@ -80,3 +87,5 @@ Additionally, immediately capturing every territory on level 2 adjacent to the h
 ## Trivia
 
 Every level has a neutral NPC leader named Loga. Unlike other leaders, Loga will not attempt to claim territories nor will they move or attack unless provoked. Loga will appear as a white dot on the minimap typically somewhere near the map's edge. Loga is a reference to the character of the same name from the Riverworld book series.
+
+When assigning an NPC to a vehicle, the NPC and vehicle (even if it is empty) will move toward each other.
