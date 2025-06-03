@@ -1,0 +1,1 @@
+See a mistake? Know something we don't? Contributions are always welcome! Check out the [contributing guide](https://github.com/nullbuilds/rivermod/blob/main/.github/CONTRIBUTING.md) to get started.
