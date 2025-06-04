@@ -16,14 +16,14 @@ Being developed by a French studio, most of the game's files are written using F
 |:---|:--:|
 | [📄`*.ASM`](#asm) | 💡 |
 | [📄`*.BAK`](#bak) | 💡 |
-| [📄`*.COL`](#col) | ❌ |
+| [📄`*.COL`](#col) | 🚧 |
 | [📄`*.EXE`](#exe) | 💡 |
 | [📄`*.HNS`](#hns) | ✔️ |
 | [📄`*.LIN`](#lin) | ❌ |
 | [📄`*.MAP`](#map) | ❌ |
 | [📄`*.ME`](#me) | ✔️ |
 | [📄`*.PNG`](#png) | 💡 |
-| [📄`*.RAW`](#raw) | ❌ |
+| [📄`*.RAW`](#raw) | 🚧 |
 | [📄`*.SPR`](#spr) | 🚧 |
 | [📄`*.TRK`](#trk) | ❌ |
 | [📄`*.WAV`](#wav) | 💡 |
@@ -77,6 +77,10 @@ Some additional details from testing:
 
 `GIFS/L1.bak` is the only file with this extension in the game and it appears to be a copy of `GIFS/L1.PNG`. This is very likely to be a standard backup file created by a text editor (like Multi-Edit) that was never intended to be included with the game. It is not believed to be used by the game.
 
+### 📄`*.COL`
+
+Believed to contain a color palette containing an arbitrary number of RGB colors using 8-bit channels. If true, it is suspected that such files are used to replace the colors of another image at runtime; additionally, the sequential naming of these files suggests the palette of the target image would be changed multiple times using different palettes to animate it.
+
 ### 📄`*.EXE`
 
 `XWORLD.EXE` is the build of Riverworld using DirectX for rendering. Details of the game's memory and code are not known. `WWORLD.EXE` is the build of Riverworld using Glide/3DFX for rendering. Details of the game's memory and code are not known.
@@ -93,7 +97,11 @@ These files are related to a programming text editor called [Multi-Edit][multi-e
 
 ### 📄`*.PNG`
 
-All PNGs appear to use an indexed color palette with a maximum of 256 colors.
+Typical PNG images. Spot checking some files has led to the assumption that all of Riverworld's PNGs use 8-bit color channels in indexed color mode with no interlacing or alpha channel. It is unknown if Riverworld supports any other PNG format.
+
+### 📄`*.RAW`
+
+Believed to be a square image whose bytes represent indices into a color palette. It is suspected that the [`.COL`](#col) files are the palettes for these images. Regardless, it isn't clear what these images represent or if they even are used as images at all by the game (as opposed to be 2D arrays of data that happen to form an image).
 
 ### 📄`*.XXX`
 
@@ -149,7 +157,11 @@ In-game, the terrain is repeated horizontally with a one row offset so the verti
 
 ### 📁`GIFS/`
 
-Stores most of the game's textures. Most UV-mapped textures are 256x256.
+Misleadingly, this directory primarily contains [.PNG](#png) files for the game's models. No .GIF files are present. UV-mapped PNGs in this directory all appear to be 256x256.
+
+Also contains many sequentially named [.COL](#col) files.
+
+It is speculated that Cryo used "GIFS" for the directory name since PNG was a relatively new format at the time.
 
 ### 📁`Setup5/`
 
