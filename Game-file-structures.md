@@ -29,7 +29,7 @@ Being developed by a French studio, most of the game's files are written using F
 | [📄`*.WAV`](#wav) | 💡 |
 | [📄`*.WWW`](#www) | 🚧 |
 | [📄`*.XXX`](#xxx) | 💡 |
-| [📄`*.XY`](#xy) | 🚧 |
+| [📄`*.XY`](#xy) | 💡 |
 | [📄`*.ZON`](#zon) | 🚧 |
 | [📄`*.ZZZ`](#zzz) | 🚧 |
 | [📄`CONFIG.L*`](#configl) | ❌ |
@@ -149,7 +149,7 @@ Theorized to contain similar data to a DirectX [`.x` file][directxx].
 
 One of four files defining additional data for each level. The files are named in the format `L[1-4].XY`.
 
-Known to contain the starting positions of each faction leader defined in the [`LEVEL*.ASM`](#asm) file.
+Known to contain the starting positions of each faction leader defined in the [`LEVEL*.ASM`](#asm) file and the grailstones for each territory.
 
 Format appears to be chunk-based with 4 byte headers:
 * `POS\x00` - Positions
