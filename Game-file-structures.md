@@ -75,6 +75,8 @@ Some additional details from testing:
 
 The "S" in "ASM" is suspected to stand for "script" as all files are referenced from a list called "SCRIPTS" in the [`GAME.DEF`](#gamedef) file.
 
+The file appears to be encoded using OEM 863 or one of the similar variants (the box drawing characters used in comments are corrupted otherwise).
+
 ### 📄`*.BAK`
 
 `GIFS/L1.bak` is the only file with this extension in the game and it appears to be an almost exact copy of `GIFS/L1.PNG` but formatted as a .GIF and slightly darker. This is very likely to be a standard backup file created by a text editor (likely Multi-Edit, see [`.ME`](#me)) that was never intended to be included with the game. It is not believed to be used by the game.
@@ -145,11 +147,13 @@ Theorized to contain similar data to a DirectX [`.x` file][directxx].
 
 ### 📄`*.XY`
 
-Believed to contain the initial positions of entities in a level.
+One of four files defining additional data for each level. The files are named in the format `L[1-4].XY`.
+
+Known to contain the starting positions of each faction leader defined in the [`LEVEL*.ASM`](#asm) file.
 
 Format appears to be chunk-based with 4 byte headers:
-* `POS\x00` - Positions?
-* `PERS` - Person? (likely refers to leaders like Burton)
+* `POS\x00` - Positions
+* `PERS` - Character (faction leader)
 * `VEGE` - Vegetation?
 * `TERR` - Terrain?
 * `INDI` - Individual? (other non-leader characters?)
