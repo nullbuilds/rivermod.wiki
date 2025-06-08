@@ -83,7 +83,9 @@ The file appears to be encoded using OEM 863 or one of the similar variants (the
 
 ### 📄`*.COL`
 
-Believed to contain a color palette containing an arbitrary number of RGB colors using 8-bit channels. If true, it is suspected that such files are used to replace the colors of another image at runtime; additionally, the sequential naming of these files suggests the palette of the target image would be changed multiple times using different palettes to animate it.
+Believed to contain a color palette containing an arbitrary number of RGB colors using 8-bit channels. If true, it is suspected that such files are used to replace the colors of another image at runtime.
+
+The format between the `.COL` files in the `GIFS` directory and those in the game's root directory appear to be different. Those in the `GIFS` directory appear to contain an 8 byte header followed by an array of 24-bit colors while those in the root directory do not seem to follow this pattern.
 
 ### 📄`*.EXE`
 
@@ -137,29 +139,21 @@ Theorized to contain similar data to a DirectX [`.x` file][directxx].
 
 ### 📄`*.XXX`
 
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/xxx.hexpat)
+
 These files store most, if not all, of the game's 3D models and are known to include vertices, faces, normals, and material data. It is not currently known how animation data for these models is stored.
 
-Most models are split into many smaller sub-objects within a single file; however, some files also contain multiple copies of what appears to be the same set of objects but shifted slightly off-center. The purpose of these duplicated objects is unknown.
-
-Some models contain multiple sets of vertices despite only having one set of faces. The purpose of this is unknown but it suspected to either be an error during the file's creation or some form of vertex key-framing.
+Most models are split into many smaller sub-objects within a single file; however, some files also contain multiple copies of what appears to be the same set of geometry but shifted slightly off-center in a separate element. The purpose of this duplicated geometry is unknown but theorized to be related to animations.
 
 Theorized to contain similar data to a DirectX [`.x` file][directxx].
 
 ### 📄`*.XY`
 
-One of four files defining additional data for each level. The files are named in the format `L[1-4].XY`.
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/xy.hexpat)
+
+One of four files defining entity position data for each level. The files are named in the format `L[1-4].XY`.
 
 Known to contain the starting positions of each faction leader defined in the [`LEVEL*.ASM`](#asm) file and the grailstones for each territory.
-
-Format appears to be chunk-based with 4 byte headers:
-* `POS\x00` - Positions
-* `PERS` - Character (faction leader)
-* `VEGE` - Vegetation?
-* `TERR` - Terrain?
-* `INDI` - Individual? (other non-leader characters?)
-* `BATI` - Building?
-* `VEHI` - Vehicle?
-* `RESB` - Resource block?
 
 ### 📄`*.ZON`
 
@@ -179,7 +173,7 @@ Appears to be the game's main config file. Seeming in the same, or similar, form
 
 ### 📄`MAP0*.SAV`
 
-:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/resources/filetype-patterns/totalmap.hexpat)
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/totalmap.hexpat)
 
 Terrain save data for one of the game's 10 save slots in the same format as the [`TOTALMAP.L*`](#totalmapl) files. Save slots are zero-indexed with each index corresponding to a slot on the game's save/load screen with the top slot being 0. The second digit of the filename indicates the slot number (ex `MAP04.SAV` for slot 5). Each file is accompanied by a [`RIVER0*0.SAV`](#river00sav) file of the same slot number which contains the rest of the slot's save data.
 
@@ -199,7 +193,7 @@ The entry-point for the game's HTML manual. This page links to various pages in 
 
 ### 📄`RIVER0*0.SAV`
 
-:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/resources/filetype-patterns/river_sav.hexpat)
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/river_sav.hexpat)
 
 Primary save data for one of the game's 10 save slots. Save slots are zero-indexed with each index corresponding to a slot on the game's save/load screen with the top slot being 0. The middle digit of the filename indicates the slot number (ex `RIVER040.SAV` for slot 5). Each file is accompanied by a [`MAP0*.SAV`](#map0sav) file of the same slot number which contains the terrain data not included in this file.
 
@@ -207,13 +201,13 @@ How to read the majority of this file's contents is unknown.
 
 ### 📄`Riverworld.ini`
 
-:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/resources/filetype-patterns/riverworld_ini.hexpat)
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/riverworld_ini.hexpat)
 
 Created dynamically by the installer and tells the game which drive to check for it's CD. The purpose of one byte in the file is unknown.
 
 ### 📄`TOTALMAP.L*`
 
-:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/resources/filetype-patterns/totalmap.hexpat)
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/totalmap.hexpat)
 
 Stores terrain data for one of the game's 4 levels. Levels are one-indexed with the digit following the `L` indicating the level number (ex `TOTALMAP.L2` is the terrain data for level 2).
 
