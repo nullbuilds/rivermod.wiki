@@ -283,9 +283,11 @@ Contains the game's HTML manual. The contents of the manual are different from t
 
 ### 📁`SCPE/`
 
-Contains the textures for each level's terrain. All textures are 64x64 [`.PNG`s](#png). Solid black pixels appear to be color-keyed for where water will be rendered instead of the literal texture data.
+Contains the textures for each level's terrain. All textures are 64x64 [`.PNG`s](#png). Solid black pixels appear to be color-keyed for where water will be rendered instead of the literal texture data. Regardless of the colors in the file, the PNG will be rendered using a 256 color palette specific to each level. It is not currently clear where the palette is defined.
 
 Which textures are used by each level is defined in the level's [`LEVEL*.ASM`](#asm) file.
+
+The game will use the color of the first pixel of a cell's texture (using the level's color palette) to determine the base color of that cell on the map.
 
 The "PE" in the directory name is suspected to be an abbreviation of the French word for landscape, "Paysage".
 
