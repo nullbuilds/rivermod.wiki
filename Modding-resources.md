@@ -1,13 +1,19 @@
 ## Overview
 
-This page outlines what is known about the various files in Riverworld's installation. Custom [ImHex] patterns are provided for files which are at least partially understood.
+This page provides resources to assist in modding Riverworld including:
+* [Details of the game's file formats](#file-formats)
+* [English translations of the game's files](#translations)
+* [Test assets](#test-assets)
 
-Being developed by a French studio, most of the game's files are written using French abbreviations. To aid in modding, [translations](#translations) for common abbreviations are provided as a reference.
+## File formats
+
+This section outlines what is known about the various files in Riverworld's installation. Custom [ImHex] patterns are provided for files which are at least partially understood.
 
 **Legend:**
 |  |  |
 |:--:|:---|
-| ✔️ | The file and its contents are completely understood |
+| 💯 | The file's full purpose and contents have been verified against the game executable's code (ie all hidden features, quirks, etc not used by the files shipped with the game are known) |
+| ✔️ | The file's purpose and contents are understood with respect to the files shipped with the game |
 | 💡 | The file's purpose and/or contents are partially known |
 | 🚧 | The purpose and/or contents of the file are assumed but not yet proven |
 | ❌ | The file's purpose and contents are unknown |
@@ -139,7 +145,7 @@ Theorized to contain similar data to a DirectX [`.x` file][directxx].
 
 ### 📄`*.XXX`
 
-:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/xxx.hexpat)
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/file-formats/xxx.hexpat)
 
 These files store most, if not all, of the game's 3D models and are known to include vertices, faces, normals, and material data. It is not currently known how animation data for these models is stored.
 
@@ -149,7 +155,7 @@ Theorized to contain similar data to a DirectX [`.x` file][directxx].
 
 ### 📄`*.XY`
 
-:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/xy.hexpat)
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/file-formats/xy.hexpat)
 
 One of four files defining entity position data for each level. The files are named in the format `L[1-4].XY`.
 
@@ -173,7 +179,7 @@ Appears to be the game's main config file. Seeming in the same, or similar, form
 
 ### 📄`MAP0*.SAV`
 
-:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/totalmap.hexpat)
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/file-formats/totalmap.hexpat)
 
 Terrain save data for one of the game's 10 save slots in the same format as the [`TOTALMAP.L*`](#totalmapl) files. Save slots are zero-indexed with each index corresponding to a slot on the game's save/load screen with the top slot being 0. The second digit of the filename indicates the slot number (ex `MAP04.SAV` for slot 5). Each file is accompanied by a [`RIVER0*0.SAV`](#river00sav) file of the same slot number which contains the rest of the slot's save data.
 
@@ -193,7 +199,7 @@ The entry-point for the game's HTML manual. This page links to various pages in 
 
 ### 📄`RIVER0*0.SAV`
 
-:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/river_sav.hexpat)
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/file-formats/river_sav.hexpat)
 
 Primary save data for one of the game's 10 save slots. Save slots are zero-indexed with each index corresponding to a slot on the game's save/load screen with the top slot being 0. The middle digit of the filename indicates the slot number (ex `RIVER040.SAV` for slot 5). Each file is accompanied by a [`MAP0*.SAV`](#map0sav) file of the same slot number which contains the terrain data not included in this file.
 
@@ -201,13 +207,13 @@ How to read the majority of this file's contents is unknown.
 
 ### 📄`Riverworld.ini`
 
-:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/riverworld_ini.hexpat)
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/file-formats/riverworld_ini.hexpat)
 
 Created dynamically by the installer and tells the game which drive to check for it's CD. The purpose of one byte in the file is unknown.
 
 ### 📄`TOTALMAP.L*`
 
-:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/filetype-patterns/totalmap.hexpat)
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/file-formats/totalmap.hexpat)
 
 Stores terrain data for one of the game's 4 levels. Levels are one-indexed with the digit following the `L` indicating the level number (ex `TOTALMAP.L2` is the terrain data for level 2).
 
@@ -307,7 +313,16 @@ Contains the game's sound effects. The game's music is streamed directly from th
 
 Contains the majority of the game's models in [`.XXX`](#xxx) format. Models for characters are stored in [`DATA/`](#data).
 
+## Test assets
+
+It can sometimes be helpful to override the game's assets to help isolate and observe certain characteristics. To help, various test assets have been created:
+* [Debug textures](https://github.com/nullbuilds/rivermod/tree/main/modding-resources/debug-textures)
+
+The assets in these directories are organized into sub-folders to match where they should be placed in the game's installation. Once added, you can then either rename these files to overrite files you wish to replace or modify the game's config/model files to use the debug textures instead.
+
 ## Translations
+
+Being developed by a French studio, most of the game's files are written using French abbreviations. To aid in modding, translations for common abbreviations are provided as a reference.
 
 ### Ages/resources
 
