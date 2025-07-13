@@ -58,6 +58,10 @@ While Riverworld can be made to run on a modern version of Windows, the installe
 1. Launch DXWnd
 1. Double-click `Riverwold` from the game list
 
+## Manual
+
+The games French, English, and German manual is available on [the Internet Archive][manual].
+
 ## Troubleshooting
 
 ### The game launches but graphics are corrupted
@@ -68,5 +72,6 @@ Ensure your copy of the game is original, that your host PC's disc drive letter 
 
 [dxwnd]: https://sourceforge.net/projects/dxwnd/
 [dxwnd-download]: https://sourceforge.net/projects/dxwnd/files/Latest%20build/
+[manual]: https://archive.org/embed/riverworld_1998_pc_manual
 [virtualbox]: https://www.virtualbox.org/
 [virtualbox-guest-additions]: https://docs.oracle.com/cd/E36500_01/E36502/html/qs-guest-additions.html
