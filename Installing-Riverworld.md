@@ -4,6 +4,10 @@ Running Riverworld on a modern version of Windows is possible but requires a dis
 
 While Riverworld can be made to run on a modern version of Windows, the installer will not nor is it possible to simply copy game files from the disc to your computer. To run Riverworld on a modern Windows computer, you must first install the game into a Windows XP virtual machine then copy the game's installation to the computer you wish to play it on. Next, you must download and configure [DXWnd] to act as a launcher and compatibility layer for the game. Finally, you will need to insert the game disc into a drive each time you play to avoid triggering the game's DRM.
 
+## Manual
+
+The games French, English, and German manual is available on [the Internet Archive][manual].
+
 ## Installation steps
 
 ### Step 1: Hardware and software
@@ -57,10 +61,6 @@ While Riverworld can be made to run on a modern version of Windows, the installe
 1. Insert the game disc into the CD drive
 1. Launch DXWnd
 1. Double-click `Riverwold` from the game list
-
-## Manual
-
-The games French, English, and German manual is available on [the Internet Archive][manual].
 
 ## Troubleshooting
 
