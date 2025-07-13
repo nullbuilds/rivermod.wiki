@@ -17,8 +17,3 @@ Not sure where to get started?
 * [Game Box scan (Italian)](https://archive.org/embed/riverworld_ITA)
 * [Soundtrack CD scan](https://archive.org/embed/cd_riverworld_stphane-picq)
 * [E3 1998 Demo](https://archive.org/details/cryo_e3_1998)
-* [Riverworld book 1: To Your Scattered Bodies Go](https://archive.org/embed/toyourscatteredb00phil)
-* [Riverworld book 2: The Fabulous Riverboat](https://archive.org/embed/fabulousriverboa00farm)
-* [Riverworld book 3: The Dark Design](https://archive.org/embed/riverworld00farm)
-* [Riverworld book 4: The Magic Labyrinth](https://archive.org/embed/magiclabyrinth0000phil)
-* [Riverworld book 5: Gods of Riverworld](https://archive.org/embed/godsofriverworld00phil)
