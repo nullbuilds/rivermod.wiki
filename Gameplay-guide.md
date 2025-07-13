@@ -1,3 +1,7 @@
+## Manual
+
+The game's French, English, and German manual is available [on the Internet Archive][manual].
+
 ## Controls
 
 * **left-click** a single building or unit to select it or click and drag to form a selection box to around multiple units
@@ -89,3 +93,5 @@ Additionally, immediately capturing every territory on level 2 adjacent to the h
 Every level has a neutral NPC leader named Loga. Unlike other leaders, Loga will not attempt to claim territories nor will they move or attack unless provoked. Loga will appear as a white dot on the minimap typically somewhere near the map's edge. Loga is a reference to the character of the same name from the Riverworld book series.
 
 When assigning an NPC to a vehicle, the NPC and vehicle (even if it is empty) will move toward each other.
+
+[manual]: https://archive.org/embed/riverworld_1998_pc_manual
