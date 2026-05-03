@@ -30,7 +30,7 @@ This section outlines what is known about the various files in Riverworld's inst
 | [📄`*.ME`](#me) | ✔️ |
 | [📄`*.PNG`](#png) | 💡 |
 | [📄`*.RAW`](#raw) | 💡 |
-| [📄`*.SPR`](#spr) | 🚧 |
+| [📄`*.SPR`](#spr) | 💡 |
 | [📄`*.TRK`](#trk) | 🚧 |
 | [📄`*.WAV`](#wav) | 💡 |
 | [📄`*.WWW`](#www) | 🚧 |
@@ -127,7 +127,9 @@ It is suspected that the L[1-4]MER.RAW and L[1-4]TER.RAW files define some kind 
 
 ### 📄`*.SPR`
 
-Believed to contain a sprite sheet for a font or cursor. The format is unknown.
+:bookmark_tabs: [ImHex pattern](https://github.com/nullbuilds/rivermod/blob/main/modding-resources/file-formats/spr.hexpat)
+
+A sequence of indexed-color mode sprites encoded in a proprietary binary format. The sprite files included with the game are exclusively used for fonts and cursors; however, some of the game's fonts and cursors are provided in [`.PNG`](#png)format instead.
 
 ### 📄`*.TRK
 
@@ -382,6 +384,13 @@ Being developed by a French studio, most of the game's files are written using F
 * soni: super-sonic aircraft
 * grav: anti-grav vehicle
 * vais: transporter
+
+### Fonts
+
+* moye: medium weight
+* inte: bold?
+* peti: light weight?
+* smal: light weight?
 
 [imhex]: https://imhex.werwolv.net/
 [hnm6]: https://wiki.multimedia.cx/index.php/HNM6
