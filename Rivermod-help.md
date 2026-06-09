@@ -177,3 +177,16 @@ To view the model viewer log, complete the following steps:
 1. Locate the log panel at the bottom of the model viewer window
 1. Use the handle above the log panel to expand it (the handle may be difficult to see)
 1. Use the **Copy all** button to copy all log entries to the clipboard
+
+## Sprite viewer
+
+Rivermod provides a viewer for the game's `.SPR` files. These files are primarily used by the game as fonts.
+
+### Viewing a sprite sheet
+
+To view a sprite sheet, complete the following steps:
+1. From the **menu bar**, select **Tools**
+1. Select **Sprite Viewer**
+1. In the sprite viewer window, select the **File** menu option
+1. Select **Load sheet**
+1. Choose the `.SPR` file you wish to load (see the `EDITOR` or `TABS` directories)
